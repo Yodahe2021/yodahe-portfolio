@@ -1,0 +1,6 @@
+{
+  "name": "Yodahe Automation",
+  "description": "Portfolio and interactive automation engineering showcase for Yodahe Tsegaye featuring Power Platform, n8n, and digital workflow orchestration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
