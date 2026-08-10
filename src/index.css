@@ -2,62 +2,92 @@
 
 @layer base {
   body {
-    background-color: #05080F;
-    background-image: radial-gradient(circle at 2px 2px, rgba(34, 48, 82, 0.35) 1px, transparent 0);
-    background-size: 32px 32px;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 24px 24px;
     overflow-x: hidden;
   }
 }
 
-.glass-card {
-  background: rgba(18, 27, 49, 0.75);
-  backdrop-filter: blur(12px);
-  border: 1px solid #223052;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+/* Crisp Clean Glass & Cards for Light Theme */
+.card-clean {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-card:hover {
-  border-color: #00ff9d;
-  box-shadow: 0 0 30px rgba(0, 255, 157, 0.12);
+.card-clean:hover {
+  border-color: #10b981;
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.1), 0 8px 10px -6px rgba(16, 185, 129, 0.05);
 }
 
-.glow-accent {
-  box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+.card-elevated {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 }
 
-.glow-accent:hover {
-  box-shadow: 0 0 30px rgba(0, 255, 157, 0.6);
+/* Light badge styles */
+.badge-emerald {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
 }
 
+.badge-blue {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.badge-purple {
+  background-color: #faf5ff;
+  color: #6b21a8;
+  border: 1px solid #e9d5ff;
+}
+
+.badge-amber {
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.badge-slate {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+/* Glow effects */
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+}
+
+.glow-emerald:hover {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+}
+
+/* Scrollbars */
 .terminal-scroll::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
+  height: 6px;
 }
 .terminal-scroll::-webkit-scrollbar-track {
-  background: #0a0e16;
+  background: #f1f5f9;
+  border-radius: 4px;
 }
 .terminal-scroll::-webkit-scrollbar-thumb {
-  background: #00e38b;
-  border-radius: 2px;
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
-@keyframes pulse-line {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-.pipeline-line {
-  position: relative;
-  overflow: hidden;
-}
-
-.pipeline-line::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(90deg, transparent, #00ff9d, transparent);
-  animation: pulse-line 3s infinite linear;
-}
-
+/* Subtle Shimmer for primary buttons */
 .shimmer-btn {
   position: relative;
   overflow: hidden;
@@ -73,7 +103,7 @@
   background: linear-gradient(
     45deg,
     transparent,
-    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.25),
     transparent
   );
   transform: rotate(45deg);
@@ -85,40 +115,30 @@
   top: 100%;
 }
 
-@keyframes scan {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
+/* Pulse pipeline line animation */
+@keyframes flow-pulse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
-.scanning-line {
+.flow-anim-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.flow-anim-line::after {
+  content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #00ff9d, transparent);
-  box-shadow: 0 0 15px #00ff9d;
-  animation: scan 8s infinite linear;
-  z-index: 15;
-  opacity: 0.3;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+  animation: flow-pulse 2.5s infinite linear;
 }
 
-@keyframes pulse-grid {
-  0%, 100% { opacity: 0.12; }
-  50% { opacity: 0.35; }
-}
-
-.grid-overlay {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 255, 157, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 255, 157, 0.1) 1px, transparent 1px);
-  animation: pulse-grid 4s infinite ease-in-out;
-}
-
+/* Typography Helpers */
 .font-headline {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .font-mono-tech {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
 }
-

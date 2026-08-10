@@ -1,31 +1,39 @@
 import React, { useState } from 'react';
-import { Play, CheckCircle2, Terminal } from 'lucide-react';
+import { Play, CheckCircle2, Terminal, ArrowRight, Sparkles, RefreshCw, Layers, ShieldCheck, Check } from 'lucide-react';
 
 export const Methodology: React.FC = () => {
   const [isRunningSim, setIsRunningSim] = useState(false);
   const [currentSimStep, setCurrentSimStep] = useState<number | null>(null);
   const [simLogs, setSimLogs] = useState<string[]>([]);
 
-  const steps = [
+  const phases = [
     {
       num: '01',
-      title: 'State Machine Backend',
-      desc: 'Building the logic core before the UI, ensuring complex states are handled with industrial rigor.'
+      title: 'Workflow Discovery & Audit',
+      subtitle: 'Identify Bottlenecks & ROI',
+      desc: 'We map the manual process step-by-step, calculate exact time and financial costs, and define acceptance criteria for automation.',
+      deliverables: ['Process Architecture Flowchart', 'ROI & Time Savings Model', 'Data Source Inventory']
     },
     {
       num: '02',
-      title: 'Canvas Interface',
-      desc: 'Crafting intuitive front-ends that make complex data interactions feel seamless for the end user.'
+      title: 'Data Schema & Security Architecture',
+      subtitle: 'Build the Robust Core',
+      desc: 'We structure Microsoft Dataverse or SQL relational tables, enforce strict column validation, and configure role-based access control.',
+      deliverables: ['Relational Entity Modeling', 'RBAC Security Matrix', 'Dataverse Business Validation Rules']
     },
     {
       num: '03',
-      title: 'Automate Routing',
-      desc: 'Connecting every piece through Power Automate flows for real-time document and data movement.'
+      title: 'Logic Flows & API Orchestration',
+      subtitle: 'Connect Systems & Handlers',
+      desc: 'We build Power Automate cloud flows and n8n webhook nodes with built-in retry logic, exception handling, and instant alerts.',
+      deliverables: ['Multi-Branching Cloud Flows', 'API & Webhook Connectors', 'Error Trapping & Dead-Letter Logs']
     },
     {
       num: '04',
-      title: 'Templated Outputs',
-      desc: 'Generating consistent, pixel-perfect documentation and reports as the final output of the pipeline.'
+      title: 'User Interface & Automated Outputs',
+      subtitle: 'Deploy & Hypercare',
+      desc: 'We deliver intuitive Power Apps frontends, dynamic PDF/Word document generators, staff training, and 30 days of hypercare.',
+      deliverables: ['Responsive Power Apps Portals', 'Automated PDF/Report Engine', '30-Day Post-Launch Hypercare']
     }
   ];
 
@@ -33,28 +41,28 @@ export const Methodology: React.FC = () => {
     if (isRunningSim) return;
     setIsRunningSim(true);
     setCurrentSimStep(0);
-    setSimLogs(['[STEP 01] Initializing State Machine Backend & schema tables...']);
+    setSimLogs(['[PHASE 01: DISCOVERY] Initializing workflow audit & mapping data entities...']);
 
     setTimeout(() => {
       setCurrentSimStep(1);
       setSimLogs((prev) => [
         ...prev,
-        '[STEP 02] Rendering Canvas Interface & binding delegable Dataverse queries...'
+        '[PHASE 02: DATA SCHEMA] Validating Dataverse table constraints & role-based permissions...'
       ]);
 
       setTimeout(() => {
         setCurrentSimStep(2);
         setSimLogs((prev) => [
           ...prev,
-          '[STEP 03] Dispatching Power Automate webhook routing & Teams notification triggers...'
+          '[PHASE 03: LOGIC FLOW] Power Automate webhook dispatched; API connectors responding (12ms)...'
         ]);
 
         setTimeout(() => {
           setCurrentSimStep(3);
           setSimLogs((prev) => [
             ...prev,
-            '[STEP 04] Compiling pixel-perfect PDF contract & saving audit logs to Dataverse.',
-            '✓ SIMULATION COMPLETE: Workflow executed in 480ms with 0 errors.'
+            '[PHASE 04: DEPLOYMENT] Power Apps client compiled & PDF report generator live.',
+            '✨ METHODOLOGY VERIFIED: End-to-end pipeline executed in 480ms with 100% data integrity.'
           ]);
           setIsRunningSim(false);
         }, 1000);
@@ -63,81 +71,117 @@ export const Methodology: React.FC = () => {
   };
 
   return (
-    <section className="py-20 overflow-hidden" id="method">
-      <div className="max-w-[1040px] mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="font-headline text-2xl sm:text-3xl font-semibold text-white mb-4 uppercase tracking-tighter">
-            Development_Methodology
+    <section className="py-20 bg-white border-b border-slate-200" id="method">
+      <div className="max-w-[1140px] mx-auto px-6">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-full mb-3">
+            <Layers size={14} className="text-emerald-600" />
+            <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">
+              Engineering Framework
+            </span>
+          </div>
+          <h2 className="font-headline text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">
+            How I Build Reliable Automation Systems
           </h2>
-          <div className="w-20 h-1 bg-[#00e38b] mx-auto rounded-full" />
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            A structured 4-phase methodology ensuring your workflows are resilient, secure, and deliver immediate measurable business value from day one.
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-6 relative">
-          {/* Timeline Connector Line */}
-          <div className="hidden md:block absolute top-[28px] left-8 right-8 h-[1px] bg-[#223052] z-0" />
-
-          {steps.map((step, idx) => {
+        {/* 4 Phases Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          {phases.map((phase, idx) => {
             const isActive = currentSimStep === idx;
             const isCompleted = currentSimStep !== null && currentSimStep > idx;
 
             return (
-              <div key={idx} className="relative z-10 space-y-4">
-                <div
-                  className={`w-12 h-12 rounded-full glass-card flex items-center justify-center font-mono-tech text-lg font-bold transition-all mx-auto md:mx-0 ${
-                    isActive
-                      ? 'border-[#00ff9d] text-[#00ff9d] bg-[#00ff9d]/20 scale-110 shadow-[0_0_20px_#00ff9d]'
-                      : isCompleted
-                      ? 'border-[#3DDC97] text-[#3DDC97] bg-[#3DDC97]/10'
-                      : 'border-[#00e38b] text-[#00e38b]'
-                  }`}
-                >
-                  {isCompleted ? <CheckCircle2 size={20} /> : step.num}
+              <div
+                key={idx}
+                className={`bg-slate-50 p-6 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${
+                  isActive
+                    ? 'border-emerald-500 bg-emerald-50/40 shadow-md ring-2 ring-emerald-500/20 -translate-y-1'
+                    : isCompleted
+                    ? 'border-emerald-300 bg-white shadow-xs'
+                    : 'border-slate-200 hover:border-slate-300 hover:bg-slate-100/60'
+                }`}
+              >
+                <div>
+                  {/* Top Step Number and Status */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono-tech text-sm font-bold transition-all ${
+                        isActive
+                          ? 'bg-emerald-600 text-white shadow-sm'
+                          : isCompleted
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-white border border-slate-200 text-slate-700'
+                      }`}
+                    >
+                      {isCompleted ? <Check size={18} /> : phase.num}
+                    </div>
+                    <span className="text-[10px] font-mono-tech uppercase font-semibold text-slate-400">
+                      PHASE {phase.num}
+                    </span>
+                  </div>
+
+                  {/* Title and Subtitle */}
+                  <h3 className="font-headline text-base font-bold text-slate-900 mb-1 leading-snug">
+                    {phase.title}
+                  </h3>
+                  <div className="text-xs font-mono-tech text-emerald-700 font-semibold mb-3">
+                    {phase.subtitle}
+                  </div>
+
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                    {phase.desc}
+                  </p>
                 </div>
 
-                <div
-                  className={`glass-card p-6 rounded-xl border-t-2 transition-all ${
-                    isActive
-                      ? 'border-t-[#00ff9d] shadow-[0_0_25px_rgba(0,255,157,0.15)] bg-[#121B31]'
-                      : 'border-t-[#00e38b]'
-                  }`}
-                >
-                  <h4 className="font-headline text-white font-semibold text-base mb-2">
-                    {step.title}
-                  </h4>
-                  <p className="font-['IBM_Plex_Sans'] text-[#8A96AB] text-xs leading-relaxed">
-                    {step.desc}
-                  </p>
+                {/* Deliverables List */}
+                <div className="pt-3 border-t border-slate-200/80 space-y-1.5">
+                  <div className="text-[10px] font-mono-tech uppercase font-bold text-slate-400 mb-1">
+                    Deliverables:
+                  </div>
+                  {phase.deliverables.map((item, i) => (
+                    <div key={i} className="flex items-center gap-1.5 text-[11px] text-slate-700">
+                      <CheckCircle2 size={12} className="text-emerald-600 shrink-0" />
+                      <span className="truncate">{item}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Live Simulation Trigger Button & Telemetry */}
-        <div className="mt-12 glass-card p-6 rounded-xl border border-[#223052]">
+        {/* Live Simulation Trigger Box */}
+        <div className="mt-12 bg-slate-50 p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
             <div>
-              <span className="font-mono-tech text-xs text-[#00e38b] uppercase tracking-wider font-semibold flex items-center gap-2">
-                <Terminal size={14} /> // Live Methodology Execution Tester
-              </span>
-              <p className="text-[#8A96AB] text-xs mt-1">
-                Run a mock automation payload to observe state machine transitions across all 4 stages.
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <Terminal size={15} className="text-emerald-600" />
+                <span>Live Methodology Pipeline Tester</span>
+              </div>
+              <p className="text-xs text-slate-500 mt-1">
+                Trigger a mock automation payload to observe state machine transitions across all 4 framework stages in real time.
               </p>
             </div>
+
             <button
               onClick={handleTestSimulation}
               disabled={isRunningSim}
-              className="bg-[#00ff9d] text-[#007143] px-6 py-2 rounded-lg font-mono-tech text-xs uppercase font-bold tracking-widest hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 cursor-pointer disabled:opacity-50 shadow-xs hover:shadow shimmer-btn"
             >
-              <Play size={14} className={isRunningSim ? 'animate-spin' : ''} />
-              {isRunningSim ? 'Simulating...' : 'Test_Pipeline'}
+              <Play size={13} className={isRunningSim ? 'animate-spin' : ''} />
+              {isRunningSim ? 'Simulating Pipeline...' : 'Test Full Pipeline'}
             </button>
           </div>
 
           {simLogs.length > 0 && (
-            <div className="bg-[#0a0e16] p-4 rounded-lg font-mono-tech text-xs text-[#3DDC97] space-y-1.5 border border-[#223052] max-h-40 overflow-y-auto terminal-scroll">
+            <div className="bg-slate-900 p-4 rounded-xl font-mono-tech text-xs text-slate-200 space-y-1.5 border border-slate-800 max-h-44 overflow-y-auto terminal-scroll">
               {simLogs.map((log, i) => (
-                <div key={i} className="leading-relaxed">
+                <div key={i} className={log.includes('VERIFIED') ? 'text-emerald-400 font-semibold' : 'text-slate-300 leading-relaxed'}>
                   {log}
                 </div>
               ))}

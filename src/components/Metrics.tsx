@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Activity, ShieldCheck, Zap, Globe } from 'lucide-react';
+import { Activity, ShieldCheck, Zap, Globe, Layers, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 export const Metrics: React.FC = () => {
   const [selectedMetric, setSelectedMetric] = useState<string | null>(null);
@@ -8,61 +8,86 @@ export const Metrics: React.FC = () => {
     {
       id: 'solutions',
       value: '6+',
-      label: 'SOLUTIONS_DEPLOYED',
-      icon: <Zap size={20} className="text-[#00ff9d]" />,
-      detail: 'Enterprise Power Apps and n8n production instances orchestrating cross-department workflows.'
+      label: 'Production Systems Deployed',
+      subtext: 'Across HR, Logistics & Operations',
+      icon: <Zap size={22} className="text-emerald-600" />,
+      detail: 'Complete enterprise Power Apps and n8n production instances orchestrating cross-department workflows without human intervention.'
     },
     {
-      id: 'hr-modules',
-      value: '3+',
-      label: 'HR_MODULES',
-      icon: <Activity size={20} className="text-[#00ff9d]" />,
-      detail: 'Onboarding automation, document verification engines, and employee cafeteria management systems.'
+      id: 'time-saved',
+      value: '85%',
+      label: 'Average Time Reduction',
+      subtext: 'From Weeks to Hours',
+      icon: <Activity size={22} className="text-emerald-600" />,
+      detail: 'Replaced multi-day paperwork routing and manual approvals with automated event-driven triggers and real-time Teams/Slack alerts.'
     },
     {
-      id: 'remote',
+      id: 'accuracy',
       value: '100%',
-      label: 'REMOTE_READY',
-      icon: <Globe size={20} className="text-[#00ff9d]" />,
-      detail: 'Asynchronous operational architecture with transparent git commits, documented APIs, and clear specs.'
+      label: 'Data Integrity & Schema Check',
+      subtext: 'Zero Manual Typos',
+      icon: <ShieldCheck size={22} className="text-emerald-600" />,
+      detail: 'Every payload is validated against strict Dataverse entity rules and relational foreign keys before triggering downstream API writes.'
     },
     {
       id: 'reliability',
-      value: '24/7',
-      label: 'SYSTEM_RELIABILITY',
-      icon: <ShieldCheck size={20} className="text-[#00ff9d]" />,
-      detail: 'High-availability automated triggers with retry policies, failure alerting, and audit logs.'
+      value: '99.9%',
+      label: 'Pipeline Uptime & Reliability',
+      subtext: '24/7 Automated Retries',
+      icon: <Globe size={22} className="text-emerald-600" />,
+      detail: 'Built-in exponential backoff, dead-letter queue error capturing, and instant webhook notifications to ensure zero lost transactions.'
     }
   ];
 
   return (
-    <section className="max-w-[1040px] mx-auto px-6 py-16">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-        {metrics.map((m) => {
-          const isSelected = selectedMetric === m.id;
-          return (
-            <div
-              key={m.id}
-              onClick={() => setSelectedMetric(isSelected ? null : m.id)}
-              className={`glass-card p-6 rounded-xl text-center cursor-pointer transition-all ${
-                isSelected ? 'border-[#00ff9d] bg-[#121B31]' : ''
-              }`}
-            >
-              <div className="flex justify-center mb-2">{m.icon}</div>
-              <div className="font-headline text-3xl sm:text-4xl font-bold text-[#00e38b] tracking-tight">
-                {m.value}
-              </div>
-              <div className="font-mono-tech text-xs text-[#8A96AB] uppercase mt-2 tracking-wider">
-                {m.label}
-              </div>
-              {isSelected && (
-                <div className="mt-3 text-[11px] text-[#e0e2ed] font-['IBM_Plex_Sans'] border-t border-[#223052] pt-3 animate-fadeIn">
-                  {m.detail}
+    <section className="py-16 bg-white border-b border-slate-200">
+      <div className="max-w-[1140px] mx-auto px-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {metrics.map((m) => {
+            const isSelected = selectedMetric === m.id;
+            return (
+              <div
+                key={m.id}
+                onClick={() => setSelectedMetric(isSelected ? null : m.id)}
+                className={`bg-slate-50 hover:bg-slate-100/80 p-6 rounded-2xl border transition-all cursor-pointer ${
+                  isSelected
+                    ? 'border-emerald-500 bg-emerald-50/40 shadow-sm ring-2 ring-emerald-500/20'
+                    : 'border-slate-200 hover:border-slate-300'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-100/80 flex items-center justify-center">
+                    {m.icon}
+                  </div>
+                  <span className="text-[11px] font-mono-tech font-semibold text-slate-400">
+                    CLICK TO EXPAND
+                  </span>
                 </div>
-              )}
-            </div>
-          );
-        })}
+
+                <div className="font-headline text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-1">
+                  {m.value}
+                </div>
+
+                <div className="font-semibold text-sm text-slate-800 mb-1">
+                  {m.label}
+                </div>
+
+                <div className="text-xs text-slate-500 font-mono-tech">
+                  {m.subtext}
+                </div>
+
+                {isSelected && (
+                  <div className="mt-4 pt-3 border-t border-emerald-200/80 text-xs text-slate-700 leading-relaxed animate-fadeIn">
+                    <p className="flex items-start gap-1.5">
+                      <CheckCircle2 size={14} className="text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{m.detail}</span>
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

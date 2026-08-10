@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, FileCode } from 'lucide-react';
+import { X, FileCode, Shield, CheckCircle2 } from 'lucide-react';
 
 interface DocModalProps {
   type: 'docs' | 'privacy' | 'terms';
@@ -8,62 +8,63 @@ interface DocModalProps {
 
 export const DocModal: React.FC<DocModalProps> = ({ type, onClose }) => {
   const titles = {
-    docs: 'System Documentation Protocol',
-    privacy: 'Data Privacy & Security Protocol',
-    terms: 'Service Level Agreement & Terms'
+    docs: 'System Documentation & Architectural Standards',
+    privacy: 'Enterprise Data Privacy & Security Protocol',
+    terms: 'Service Level Agreement & Client Deliverables'
   };
 
   const contents = {
     docs: [
-      '1. ARCHITECTURE OVERVIEW: Automata Sys provides enterprise workflow automation built primarily on Microsoft Power Platform (Power Apps, Power Automate, Dataverse) and self-hosted n8n open orchestration.',
-      '2. SECURITY SCHEMA: Data access is strictly restricted through Dataverse Role-Based Access Control (RBAC), environment variable isolation, and encrypted webhooks.',
-      '3. AUDIT LOGGING: All transaction triggers, workflow state transitions, and error flags are recorded in persistent Dataverse tables for 365-day compliance auditing.'
+      '1. ARCHITECTURE OVERVIEW: Workflows are engineered on Microsoft Power Platform (Power Apps, Power Automate, Dataverse) and containerized n8n orchestration engines for high availability and zero vendor lock-in.',
+      '2. SECURITY & ACCESS CONTROL: All data access is governed via Microsoft Dataverse Role-Based Access Control (RBAC), environment variable isolation, and encrypted webhook authentication headers.',
+      '3. AUDIT LOGGING & TRACING: All transactional triggers, state changes, and error exceptions are recorded in persistent Dataverse / SQL tables for complete 365-day compliance auditing.'
     ],
     privacy: [
-      '1. ZERO UNSANCTIONED DATA RETENTION: No personal candidate, employee, or corporate data is stored beyond required workflow lifecycle windows.',
-      '2. DATA TRANSMISSION SECURITY: All API payloads pass through TLS 1.3 encrypted channels with OAuth 2.0 / API Key authentication headers.',
-      '3. COMPLIANCE STANDARDS: Workflows adhere to standard GDPR & enterprise data protection regulations.'
+      '1. ZERO UNSANCTIONED DATA RETENTION: Client candidate, financial, and proprietary data is processed strictly within the workflow lifecycle and is never retained outside client-governed databases.',
+      '2. ENCRYPTED DATA TRANSMISSION: All API payloads pass through TLS 1.3 encrypted channels using OAuth 2.0 / API Key headers.',
+      '3. COMPLIANCE STANDARDS: Workflows are architected in compliance with standard GDPR, HIPAA, and SOC2 data privacy guidelines.'
     ],
     terms: [
       '1. SERVICE AVAILABILITY: Automated workflows are engineered for 99.9% operational availability with automated retry mechanisms.',
-      '2. CODE INTELLECTUAL PROPERTY: Custom Power Apps solutions, flows, and scripts remain full property of the client upon project delivery.',
-      '3. SUPPORT PROTOCOL: Standard maintenance includes 30 days post-deployment hypercare for logic fine-tuning.'
+      '2. INTELLECTUAL PROPERTY: All custom Power Apps, cloud flows, and scripts remain 100% the intellectual property of the client upon project delivery.',
+      '3. 30-DAY HYPERCARE: Standard engagements include 30 days of post-deployment support and logic optimization at no additional charge.'
     ]
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="glass-card max-w-xl w-full p-6 sm:p-8 rounded-2xl relative border border-[#223052] max-h-[85vh] overflow-y-auto terminal-scroll">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+      <div className="bg-white max-w-xl w-full p-6 sm:p-8 rounded-2xl relative border border-slate-200 shadow-2xl max-h-[85vh] overflow-y-auto terminal-scroll">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-[#8A96AB] hover:text-[#00ff9d] p-1.5 rounded-full border border-[#223052] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1.5 rounded-full border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer"
+          aria-label="Close modal"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
-        <div className="flex items-center gap-2 text-[#00e38b] font-mono-tech text-xs uppercase mb-2">
-          <FileCode size={16} />
+        <div className="flex items-center gap-2 text-emerald-800 font-mono-tech text-xs uppercase font-bold mb-1.5">
+          <FileCode size={15} className="text-emerald-600" />
           <span>// PROTOCOL_DOCUMENTATION</span>
         </div>
 
-        <h3 className="font-headline text-2xl font-bold text-white mb-6">
+        <h3 className="font-headline text-2xl font-bold text-slate-900 mb-6">
           {titles[type]}
         </h3>
 
-        <div className="space-y-4 font-['IBM_Plex_Sans'] text-xs text-[#8A96AB]">
+        <div className="space-y-3 text-xs text-slate-600">
           {contents[type].map((paragraph, i) => (
-            <div key={i} className="bg-[#0a0e16] p-4 rounded-xl border border-[#223052] text-[#e0e2ed] leading-relaxed">
+            <div key={i} className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-slate-700 leading-relaxed">
               {paragraph}
             </div>
           ))}
         </div>
 
-        <div className="mt-6 pt-4 border-t border-[#223052] flex justify-end">
+        <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end">
           <button
             onClick={onClose}
-            className="bg-[#121B31] border border-[#223052] text-[#00ff9d] px-6 py-2 rounded-lg font-mono-tech text-xs uppercase hover:border-[#00ff9d] transition-colors cursor-pointer"
+            className="bg-slate-100 hover:bg-slate-200 text-slate-800 px-6 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
           >
-            Acknowledge_Close
+            Acknowledge & Close
           </button>
         </div>
       </div>

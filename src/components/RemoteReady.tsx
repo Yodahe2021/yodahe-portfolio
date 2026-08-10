@@ -1,77 +1,96 @@
 import React from 'react';
-import { Globe2, ShieldCheck, Clock, MessageSquareCode } from 'lucide-react';
+import { Globe2, ShieldCheck, Clock, MessageSquareCode, FileText, CheckCircle, Sparkles } from 'lucide-react';
 
 export const RemoteReady: React.FC = () => {
   return (
-    <section className="py-20 bg-[#0a0e16]/60 border-y border-[#223052]">
-      <div className="max-w-[1040px] mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#00ff9d]/10 border border-[#00ff9d]/30 rounded-full">
-            <Globe2 size={14} className="text-[#00ff9d]" />
-            <span className="font-mono-tech text-[#f4fff3] text-[10px] uppercase tracking-widest">
-              Global Operations Protocol
+    <section className="py-20 bg-slate-50 border-b border-slate-200">
+      <div className="max-w-[1140px] mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+        {/* Left Column */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-full">
+            <Globe2 size={14} className="text-emerald-600" />
+            <span className="text-xs font-semibold text-emerald-800 uppercase tracking-wider">
+              Global Remote Collaboration
             </span>
           </div>
 
-          <h2 className="font-headline text-3xl font-bold text-white tracking-tight leading-tight">
-            Designed for Global Collaboration.
+          <h2 className="font-headline text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+            Seamless Asynchronous Workflow Delivery
           </h2>
 
-          <div className="space-y-4">
-            <div className="glass-card p-5 rounded-xl border-l-4 border-l-[#00ff9d] space-y-2">
-              <h3 className="font-headline text-white font-semibold flex items-center gap-2 text-base">
-                <ShieldCheck size={18} className="text-[#00ff9d]" />
-                Independent Ownership
-              </h3>
-              <p className="font-['IBM_Plex_Sans'] text-xs text-[#8A96AB] leading-relaxed">
-                Proactive problem-solving with full task accountability. From initial requirements gathering to deployment and post-launch monitoring.
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Whether your engineering and business teams are in North America, Europe, or the Middle East, I work autonomously with complete transparency, regular async updates, and zero friction.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-4 pt-2">
+            <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-2">
+              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <ShieldCheck size={18} className="text-emerald-600" />
+                <span>Full Task Ownership</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                From initial requirements gathering to architecture, testing, deployment, and post-launch monitoring.
               </p>
             </div>
 
-            <div className="glass-card p-5 rounded-xl border-l-4 border-l-[#3DDC97] space-y-2">
-              <h3 className="font-headline text-white font-semibold flex items-center gap-2 text-base">
-                <MessageSquareCode size={18} className="text-[#3DDC97]" />
-                Clear Asynchronous Communication
-              </h3>
-              <p className="font-['IBM_Plex_Sans'] text-xs text-[#8A96AB] leading-relaxed">
-                Detailed architecture diagrams, structured documentation, concise daily updates, and well-commented code repositories.
+            <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-2">
+              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <MessageSquareCode size={18} className="text-emerald-600" />
+                <span>Clear Async Updates</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Concise daily Slack/Teams summaries, Loom walkthrough videos, and structured Git pull requests.
+              </p>
+            </div>
+
+            <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-2">
+              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <FileText size={18} className="text-emerald-600" />
+                <span>Complete Runbooks</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Every flow is delivered with clear architecture diagrams and administrative handoff documentation.
+              </p>
+            </div>
+
+            <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-2">
+              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <Clock size={18} className="text-emerald-600" />
+                <span>Flexible Time Zones</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Comfortable overlapping with US (EST/PST), European (CET/GMT), and African/Middle Eastern teams.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Interactive Animated Global Radar Node */}
-        <div className="glass-card p-8 rounded-2xl border border-[#223052] flex flex-col items-center justify-center text-center relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#00ff9d]/5 via-transparent to-transparent pointer-events-none" />
-
-          {/* Radar Scanner Ring */}
-          <div className="relative w-48 h-48 rounded-full border border-[#00e38b]/30 flex items-center justify-center my-4">
-            <div className="absolute inset-2 rounded-full border border-[#00e38b]/20" />
-            <div className="absolute inset-8 rounded-full border border-[#00e38b]/10" />
-            <div className="w-12 h-12 rounded-full bg-[#00ff9d]/20 border border-[#00ff9d] flex items-center justify-center animate-pulse">
-              <Globe2 size={24} className="text-[#00ff9d]" />
-            </div>
-
-            {/* Orbiting Satellite Node */}
-            <div className="absolute inset-0 animate-spin [animation-duration:12s]">
-              <div className="w-3 h-3 bg-[#00ff9d] rounded-full shadow-[0_0_10px_#00ff9d] absolute -top-1.5 left-1/2 -translate-x-1/2" />
-            </div>
+        {/* Right Column: Global Collaboration Radar Card */}
+        <div className="lg:col-span-5 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center justify-center text-center relative overflow-hidden">
+          <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mb-4 shadow-xs">
+            <Globe2 size={32} />
           </div>
 
-          <div className="font-mono-tech text-xs text-[#00e38b] uppercase tracking-wider font-semibold mt-2">
-            // ASYNCHRONOUS_ORCHESTRATION_ACTIVE
-          </div>
-          <p className="font-['IBM_Plex_Sans'] text-xs text-[#8A96AB] mt-2 max-w-xs">
-            100% remote operational readiness across UTC-8 to UTC+3 time zones.
+          <h3 className="font-headline text-lg font-bold text-slate-900 mb-1">
+            100% Remote & Distributed Ready
+          </h3>
+          <p className="text-xs text-slate-500 max-w-xs mb-6">
+            Equipped with enterprise-grade cloud environments, secure VPN access, and modern developer tooling.
           </p>
 
-          <div className="flex gap-3 mt-4 text-[10px] font-mono-tech text-[#3DDC97]">
-            <span className="bg-[#0a0e16] px-2.5 py-1 rounded border border-[#223052] flex items-center gap-1">
-              <Clock size={10} /> LATENCY: 0.12ms
-            </span>
-            <span className="bg-[#0a0e16] px-2.5 py-1 rounded border border-[#223052]">
-              Uptime: 99.9%
-            </span>
+          <div className="w-full space-y-2.5 text-xs font-mono-tech text-left border-t border-slate-100 pt-6">
+            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <span className="text-slate-500">OPERATIONAL ZONE:</span>
+              <span className="font-bold text-slate-800">UTC-8 to UTC+3</span>
+            </div>
+            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <span className="text-slate-500">COMMUNICATION:</span>
+              <span className="font-bold text-emerald-700">Slack, Teams, Email, Git</span>
+            </div>
+            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <span className="text-slate-500">DELIVERY SPRINT:</span>
+              <span className="font-bold text-slate-800">1-2 Week Iterations</span>
+            </div>
           </div>
         </div>
       </div>

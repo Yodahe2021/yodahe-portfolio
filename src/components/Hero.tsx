@@ -1,194 +1,232 @@
 import React, { useState, useEffect } from 'react';
-import { Terminal, Play, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { Terminal, Play, CheckCircle2, ArrowRight, Sparkles, Cpu, Activity, RefreshCw, Zap, ShieldCheck } from 'lucide-react';
 
 interface HeroProps {
   onOpenDeployModal: () => void;
+  onOpenContactModal: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenDeployModal }) => {
-  const [bootTextIndex, setBootTextIndex] = useState(0);
+export const Hero: React.FC<HeroProps> = ({ onOpenDeployModal, onOpenContactModal }) => {
   const [terminalInput, setTerminalInput] = useState('');
-  const [customLogs, setCustomLogs] = useState<string[]>([]);
+  const [customLogs, setCustomLogs] = useState<string[]>([
+    'System ready. Type "help" or click a command below.'
+  ]);
   const [isScanning, setIsScanning] = useState(false);
-
-  const bootLines = [
-    'Initializing kernel...',
-    'Loading automation modules [Power Apps, Power Automate, Dataverse, n8n]...',
-    'Connecting to Dataverse telemetry endpoint...',
-    'Synchronizing workflow pipelines...',
-    'System status: OPTIMAL',
-    'Ready for interaction. Type help for commands.'
-  ];
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setBootTextIndex((prev) => (prev < bootLines.length - 1 ? prev + 1 : prev));
-    }, 1800);
-    return () => clearInterval(timer);
-  }, []);
+  const [activeServices, setActiveServices] = useState([
+    { name: 'Power Automate', status: 'Optimal', latency: '12ms' },
+    { name: 'Microsoft Dataverse', status: 'Synced', latency: '18ms' },
+    { name: 'n8n Webhook Worker', status: 'Listening', latency: '8ms' },
+    { name: 'Azure AD / Entra ID', status: 'Connected', latency: '24ms' },
+  ]);
 
   const handleRunScan = () => {
     setIsScanning(true);
     setCustomLogs((prev) => [
       ...prev,
-      `> SCAN RUN AT ${new Date().toLocaleTimeString()}`,
-      'Scanning process nodes: 14 active flows verified',
-      'No latency bottlenecks detected. Efficiency: 99.8%'
+      `> [DIAGNOSTIC RUN] ${new Date().toLocaleTimeString()}`,
+      'Testing API endpoints & webhook listener latency...',
+      '✓ Power Automate: 18 active cloud flows verified (0 errors)',
+      '✓ Dataverse: Row-level security & table schemas healthy',
+      '✓ n8n Docker Worker: 99.98% uptime, memory 142MB/2048MB',
+      '✨ OVERALL PIPELINE EFFICIENCY: 99.8% OPTIMAL'
     ]);
-    setTimeout(() => setIsScanning(false), 1200);
+    setTimeout(() => setIsScanning(false), 900);
   };
 
-  const handleTerminalSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!terminalInput.trim()) return;
-    const cmd = terminalInput.trim().toLowerCase();
+  const handleCommand = (cmdText: string) => {
+    const cmd = cmdText.trim().toLowerCase();
     let resp = '';
+
     if (cmd === 'help') {
-      resp = 'Available commands: help, status, stack, deploy, ping, clear';
+      resp = 'Available commands: status, stack, roi, projects, deploy, clear';
     } else if (cmd === 'status') {
-      resp = 'STATUS: All 18 automated pipelines active. 0 failed webhooks in last 24h.';
+      resp = 'STATUS: All 18 automated production flows operational. 0 failed webhooks in 30 days.';
     } else if (cmd === 'stack') {
-      resp = 'STACK: Power Platform, Dataverse, n8n, Docker, Azure AD, Webhooks';
+      resp = 'CORE STACK: Power Apps, Power Automate, Dataverse, n8n, Python, Docker, Azure Graph API.';
+    } else if (cmd === 'roi') {
+      resp = 'ROI ESTIMATE: Average client saves 85% manual hours (equivalent to ~$75k+/year for a 10-person team).';
+    } else if (cmd === 'projects') {
+      resp = 'PROJECTS: HR Onboarding Suite, Cafeteria Platform, Market Intel Pipeline, Invoice OCR.';
     } else if (cmd === 'deploy') {
       onOpenDeployModal();
-      resp = 'Opening deployment pipeline console...';
-    } else if (cmd === 'ping') {
-      resp = 'PONG 12ms [Dataverse Webhook Listener Active]';
+      resp = 'Opening automated deployment verification console...';
     } else if (cmd === 'clear') {
-      setCustomLogs([]);
+      setCustomLogs(['Console cleared. Type "help" for commands.']);
       setTerminalInput('');
       return;
     } else {
-      resp = `Command not recognized: ${cmd}. Type 'help' for available commands.`;
+      resp = `Command not recognized: "${cmd}". Type "help" for a list of commands.`;
     }
-    setCustomLogs((prev) => [...prev, `> ${terminalInput}`, resp]);
+
+    setCustomLogs((prev) => [...prev, `> ${cmdText}`, resp]);
     setTerminalInput('');
   };
 
-  return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden pt-20 pb-12">
-      <div className="scanning-line" />
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#10131b]/0 via-[#10131b]/50 to-[#10131b] z-10" />
-        <div className="absolute inset-0 grid-overlay z-[5]" />
-        <img
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCAN2JC9r_JL2PlyaeuALlq-YWDZtrLw4DEUKzepGySmVfNY_S4UlRxjxyAWIwmAowDhF8KbYGvJTJMiNsLF_XccD9SayVQQf1Yrf71Wt_bI7GwEXL8oy53pXo30cpdhTmwS3PZ6vXSTnvKaWWArE2lKQ07O5M77J8VHYikAbWAkOwB4yQsE4EgkuZx0V6LVaYLcFJlpdxaGzFniZqKri89YJqMG1wpZYXFYOV_M5DX2IdaxZ7xMQ6kD3ix6tw75aOQ8bpXc4RTGnf"
-          alt="Automation background network nodes"
-          className="w-full h-full object-cover opacity-60"
-        />
-      </div>
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!terminalInput.trim()) return;
+    handleCommand(terminalInput);
+  };
 
-      <div className="relative z-20 max-w-[1040px] mx-auto px-6 grid lg:grid-cols-2 gap-8 items-center w-full">
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#00ff9d]/10 border border-[#00ff9d]/30 rounded-full">
-            <span className="w-2 h-2 rounded-full bg-[#3DDC97] animate-pulse" />
-            <span className="font-mono-tech text-[#f4fff3] text-[10px] uppercase tracking-widest">
-              System Status: Active_Optimization
-            </span>
+  return (
+    <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/60 border-b border-slate-200">
+      {/* Decorative subtle background elements */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-emerald-100/40 via-teal-50/20 to-transparent pointer-events-none -z-10 blur-3xl" />
+
+      <div className="max-w-[1140px] mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+        {/* Left Column: Headline & Value Proposition */}
+        <div className="lg:col-span-7 space-y-6">
+          {/* Availability Pill */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-50 border border-emerald-200 rounded-full text-emerald-800 text-xs font-semibold">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Available for Automation Engineering Projects & Contracts</span>
           </div>
 
-          <h1 className="font-headline text-3xl sm:text-4xl lg:text-[44px] text-white leading-[1.15] font-semibold tracking-tight">
-            I build automation systems that replace manual work with{' '}
-            <span className="text-[#00e38b]">reliable digital workflows.</span>
+          {/* Main Title */}
+          <h1 className="font-headline text-3xl sm:text-5xl lg:text-[48px] text-slate-900 font-extrabold tracking-tight leading-[1.15]">
+            Building reliable <span className="text-emerald-600">automated workflows</span> that replace manual busywork.
           </h1>
 
-          <p className="font-['IBM_Plex_Sans'] text-[#8A96AB] text-base sm:text-lg max-w-lg leading-relaxed">
-            Specializing in Power Platform and modern automation stacks to bridge the gap between human expertise and machine precision.
+          {/* Subtitle */}
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+            Hi, I'm <strong className="text-slate-900 font-semibold">Yodahe Tsegaye</strong> — an Automation Engineer specializing in <strong>Microsoft Power Platform</strong>, <strong>n8n</strong>, <strong>Dataverse</strong>, and <strong>API integrations</strong>. I design and deploy digital systems that eliminate repetitive tasks, prevent human error, and save teams hundreds of hours.
           </p>
 
-          <div className="flex flex-wrap gap-4 pt-2">
+          {/* Quick Value Metrics Pill Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div className="font-headline text-lg font-bold text-emerald-600">85%</div>
+              <div className="text-[11px] text-slate-500 font-medium">Time Saved / Process</div>
+            </div>
+            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div className="font-headline text-lg font-bold text-slate-900">99.9%</div>
+              <div className="text-[11px] text-slate-500 font-medium">Pipeline Reliability</div>
+            </div>
+            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div className="font-headline text-lg font-bold text-slate-900">50+</div>
+              <div className="text-[11px] text-slate-500 font-medium">APIs & Connectors</div>
+            </div>
+            <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div className="font-headline text-lg font-bold text-slate-900">48h</div>
+              <div className="text-[11px] text-slate-500 font-medium">Rapid Prototyping</div>
+            </div>
+          </div>
+
+          {/* CTAs */}
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <a
-              href="#method"
-              className="bg-[#00ff9d] text-[#007143] px-8 py-3 rounded-lg font-mono-tech text-xs uppercase tracking-widest font-bold glow-accent hover:scale-[1.02] transition-transform shimmer-btn inline-block text-center"
+              href="#projects"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-sm hover:shadow hover:scale-[1.02] flex items-center gap-2 shimmer-btn"
             >
-              View_Methods
+              <span>Explore Case Studies</span>
+              <ArrowRight size={15} />
             </a>
+
             <a
-              href="#stack"
-              className="border border-[#223052] px-8 py-3 rounded-lg font-mono-tech text-xs uppercase tracking-widest text-[#e0e2ed] hover:border-[#00e38b] transition-colors shimmer-btn inline-block text-center"
+              href="#demo"
+              className="bg-white hover:bg-slate-50 text-slate-700 px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider border border-slate-300 hover:border-slate-400 transition-all flex items-center gap-2"
             >
-              Read_Stack
+              <Play size={14} className="text-emerald-600" />
+              <span>Try Live Simulator</span>
             </a>
+
+            <button
+              onClick={onOpenContactModal}
+              className="text-xs font-semibold text-slate-600 hover:text-emerald-600 px-3 py-2 transition-colors cursor-pointer"
+            >
+              Let's Talk &rarr;
+            </button>
           </div>
         </div>
 
-        {/* Right side interactive monitor */}
-        <div className="hidden lg:block space-y-4">
-          <div className="glass-card p-6 rounded-xl border-l-4 border-l-[#00e38b] shadow-2xl">
-            <div className="flex justify-between items-center mb-5">
-              <span className="font-mono-tech text-xs text-[#00e38b] font-medium flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00ff9d] animate-ping" />
-                /root/system_monitor
-              </span>
-              <div className="flex gap-2">
-                <button
-                  onClick={handleRunScan}
-                  disabled={isScanning}
-                  className="text-xs font-mono-tech text-[#8A96AB] hover:text-[#00ff9d] flex items-center gap-1 bg-[#0a0e16]/60 px-2 py-1 rounded border border-[#223052] transition-colors cursor-pointer"
-                  title="Run real-time diagnostics scan"
-                >
-                  <Play size={12} className={isScanning ? 'animate-spin' : ''} />
-                  Scan
-                </button>
-                <Terminal size={18} className="text-[#00e38b]" />
+        {/* Right Column: Live Automation Engine Status & Interactive Diagnostics Console */}
+        <div className="lg:col-span-5 space-y-4">
+          {/* Engine Status Card */}
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
+                <span className="font-mono-tech text-xs font-bold text-slate-800 uppercase tracking-wider">
+                  Automation Engine Status
+                </span>
               </div>
+              <button
+                onClick={handleRunScan}
+                disabled={isScanning}
+                className="text-xs font-mono-tech text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-md flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                title="Run diagnostic health scan"
+              >
+                <RefreshCw size={12} className={isScanning ? 'animate-spin' : ''} />
+                <span>{isScanning ? 'Scanning...' : 'Test Health'}</span>
+              </button>
             </div>
 
-            <div className="space-y-3 font-mono-tech text-xs text-[#8A96AB]">
-              <p className="flex gap-4">
-                <span className="text-[#00e38b] opacity-50">01</span>
-                <span>Initializing pipeline...</span>
-              </p>
-              <p className="flex gap-4">
-                <span className="text-[#00e38b] opacity-50">02</span>
-                <span>Scanning for redundant operations.</span>
-              </p>
-              <p className="flex gap-4">
-                <span className="text-[#00e38b] opacity-50">03</span>
-                <span className="text-[#e0e2ed]">Target: HR_Workflow_v3</span>
-              </p>
-              <p className="flex gap-4">
-                <span className="text-[#00e38b] opacity-50">04</span>
-                <span>Efficiency detected: +450%</span>
-              </p>
-              <p className="flex gap-4">
-                <span className="text-[#00e38b] opacity-50">05</span>
-                <span className="text-[#3DDC97] font-semibold flex items-center gap-1">
-                  <CheckCircle2 size={12} /> Ready for Deployment.
-                </span>
-              </p>
+            {/* Service Grid */}
+            <div className="grid grid-cols-2 gap-2.5">
+              {activeServices.map((svc, idx) => (
+                <div key={idx} className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/70 text-xs">
+                  <div className="font-semibold text-slate-800 truncate">{svc.name}</div>
+                  <div className="flex items-center justify-between text-[10px] font-mono-tech text-slate-500 mt-1">
+                    <span className="text-emerald-600 font-semibold flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      {svc.status}
+                    </span>
+                    <span>{svc.latency}</span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Interactive Shell Input */}
-          <div className="glass-card p-4 rounded-xl text-xs font-mono-tech text-[#00e38b]">
-            <div className="mb-2 text-[#8A96AB] overflow-hidden whitespace-nowrap text-ellipsis border-b border-[#223052] pb-2">
-              <span className="text-[#00ff9d] mr-2">SYS_BOOT:</span>
-              {bootLines[bootTextIndex]}
+          {/* Interactive CLI Console */}
+          <div className="bg-slate-900 text-slate-100 p-4 sm:p-5 rounded-2xl shadow-md border border-slate-800 space-y-3 font-mono-tech text-xs">
+            <div className="flex items-center justify-between text-slate-400 text-[11px] pb-2 border-b border-slate-800">
+              <span className="flex items-center gap-1.5 text-emerald-400">
+                <Terminal size={14} />
+                <span>interactive_automation_shell</span>
+              </span>
+              <span className="text-slate-500">v2.4-active</span>
             </div>
 
-            {/* Custom Terminal Outputs */}
-            {customLogs.length > 0 && (
-              <div className="max-h-28 overflow-y-auto terminal-scroll mb-2 space-y-1 text-[#e0e2ed] bg-[#0a0e16]/80 p-2 rounded">
-                {customLogs.map((log, idx) => (
-                  <div key={idx} className={log.startsWith('>') ? 'text-[#00ff9d]' : 'text-[#8A96AB]'}>
-                    {log}
-                  </div>
-                ))}
-              </div>
-            )}
+            {/* Output log stream */}
+            <div className="space-y-1.5 max-h-36 overflow-y-auto terminal-scroll text-[11px] text-slate-300">
+              {customLogs.map((log, i) => (
+                <div key={i} className={log.startsWith('>') ? 'text-emerald-400' : 'text-slate-300 leading-relaxed'}>
+                  {log}
+                </div>
+              ))}
+            </div>
 
-            <form onSubmit={handleTerminalSubmit} className="flex items-center gap-2">
-              <span className="text-[#00ff9d]">&gt;</span>
+            {/* Quick Command Pills */}
+            <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-800">
+              <span className="text-[10px] text-slate-500 self-center mr-1">Quick:</span>
+              {['status', 'stack', 'roi', 'projects', 'deploy'].map((cmd) => (
+                <button
+                  key={cmd}
+                  onClick={() => handleCommand(cmd)}
+                  className="bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-300 px-2 py-0.5 rounded text-[10px] transition-colors cursor-pointer border border-slate-700"
+                >
+                  {cmd}
+                </button>
+              ))}
+            </div>
+
+            {/* Input Form */}
+            <form onSubmit={handleSubmit} className="flex items-center gap-2 pt-1">
+              <span className="text-emerald-400 font-bold">&gt;</span>
               <input
                 type="text"
                 value={terminalInput}
                 onChange={(e) => setTerminalInput(e.target.value)}
-                placeholder="type 'help', 'status', 'deploy'..."
-                className="bg-transparent border-none outline-none text-[#e0e2ed] w-full font-mono-tech text-xs placeholder-[#8A96AB]/50"
+                placeholder="type 'status', 'stack', 'roi'..."
+                className="w-full bg-transparent border-none outline-none text-slate-100 placeholder-slate-600 text-xs"
               />
-              <button type="submit" className="text-[#8A96AB] hover:text-[#00ff9d]">
-                <Play size={12} />
+              <button
+                type="submit"
+                className="text-emerald-400 hover:text-emerald-300 px-1"
+                aria-label="Run command"
+              >
+                <Play size={13} />
               </button>
             </form>
           </div>
