@@ -4,6 +4,7 @@ import { Sparkles, Linkedin, Github, Mail, ArrowUp } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const [docType, setDocType] = useState<'docs' | 'privacy' | 'terms' | null>(null);
+  const contactEmail = 'yodahetsegaye@gmail.com';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -28,21 +29,48 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          {/* Social Links & Back to Top */}
+          <div className="flex items-center gap-3">
+            <a
+              href={`mailto:${contactEmail}`}
+              className="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-emerald-600 transition-colors"
+              title={`Email: ${contactEmail}`}
+            >
+              <Mail size={16} />
+            </a>
+            <a
+              href="https://github.com/Yodahe2021"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900 transition-colors"
+              title="GitHub Profile"
+            >
+              <Github size={16} />
+            </a>
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-emerald-600 transition-colors"
+              title="LinkedIn Profile"
+            >
+              <Linkedin size={16} />
+            </a>
+
             <button
               onClick={scrollToTop}
-              className="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
+              className="ml-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
               title="Scroll to top"
             >
               <ArrowUp size={14} />
-              <span>Back to Top</span>
+              <span>Top</span>
             </button>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <div>
-            © {new Date().getFullYear()} Yodahe Tsegaye. All rights reserved.
+            © {new Date().getFullYear()} Yodahe Tsegaye. All rights reserved. • <a href={`mailto:${contactEmail}`} className="text-emerald-700 hover:underline">{contactEmail}</a>
           </div>
 
           <div className="flex flex-wrap gap-5 font-mono-tech text-xs">

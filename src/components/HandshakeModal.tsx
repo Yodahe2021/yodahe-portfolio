@@ -21,7 +21,7 @@ export const HandshakeModal: React.FC<HandshakeModalProps> = ({ onClose }) => {
   const [copied, setCopied] = useState(false);
 
   // Email destination
-  const contactEmail = 'yodahetsegaye2021@gmail.com';
+  const contactEmail = 'yodahetsegaye@gmail.com';
 
   const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(
     `[Automation Project Inquiry] ${formData.name} - ${formData.company || 'New Project'}`

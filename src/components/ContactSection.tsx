@@ -7,7 +7,7 @@ interface ContactSectionProps {
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenHandshakeModal }) => {
-  const contactEmail = 'yodahetsegaye2021@gmail.com';
+  const contactEmail = 'yodahetsegaye@gmail.com';
   const mailtoLink = `mailto:${contactEmail}?subject=${encodeURIComponent('Automation Engineering Inquiry')}`;
 
   return (
